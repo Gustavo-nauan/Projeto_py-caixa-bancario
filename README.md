@@ -34,3 +34,13 @@ python teste_contas.py
     ├── clientes.py
     └── contas.py
 ```
+
+## Etapa 5 - Operações financeiras e extrato
+
+A Etapa 5 adiciona a formatação de valores em reais (`app/formatacao.py`) e as operações de depósito, saque, transferência entre contas, consulta de saldo e listagem de extrato (`app/transacoes.py`).
+
+Para executar os testes desta etapa:
+
+```bash
+python teste_transacoes.py
+```
