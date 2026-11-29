@@ -66,12 +66,12 @@ def menu_conta(conta_id):  # Controla o menu de operações de uma conta especí
             print("Saldo atual:", formatar_dinheiro(saldo))  # Exibe o saldo formatado em reais
         elif opcao == "2":  # Trata a operação de depósito
             valor = obter_valor("Digite o valor do depósito: ")  # Lê e valida o valor em centavos
-            sucesso, mensagem = depositar(conta_id, valor)  # Executa o depósito na conta
-            print(mensagem)  # Mostra o resultado retornado pela operação
+            resultado = depositar(conta_id, valor)  # Executa o depósito na conta
+            print(resultado[1])  # Mostra a mensagem devolvida pela operação
         elif opcao == "3":  # Trata a operação de saque
             valor = obter_valor("Digite o valor do saque: ")  # Lê e valida o valor em centavos
-            sucesso, mensagem = sacar(conta_id, valor)  # Executa o saque na conta
-            print(mensagem)  # Mostra o resultado retornado pela operação
+            resultado = sacar(conta_id, valor)  # Executa o saque na conta
+            print(resultado[1])  # Mostra a mensagem devolvida pela operação
         elif opcao == "4":  # Trata a operação de transferência
             numero_destino = input("Digite o número da conta de destino: ").strip()  # Pede o número da conta que vai receber
             conta_destino = buscar_conta_por_numero(numero_destino)  # Procura a conta de destino pelo número informado
@@ -82,8 +82,8 @@ def menu_conta(conta_id):  # Controla o menu de operações de uma conta especí
                 print("Titular:", titular["nome"], "| Conta:", conta_destino["numero"])  # Mostra os dados do destinatário antes de pedir o valor
                 valor = obter_valor("Digite o valor da transferência: ")  # Lê e valida o valor a transferir em centavos
                 if confirmar("Confirmar transferência de " + formatar_dinheiro(valor) + " para " + titular["nome"] + "?"):  # Pede confirmação antes de transferir
-                    sucesso, mensagem = transferir(conta_id, conta_destino["id"], valor)  # Executa a transferência entre as contas
-                    print(mensagem)  # Mostra o resultado retornado pela transferência
+                    resultado = transferir(conta_id, conta_destino["id"], valor)  # Executa a transferência entre as contas
+                    print(resultado[1])  # Mostra a mensagem devolvida pela transferência
                 else:  # Caso o usuário desista na confirmação
                     print("Transferência cancelada.")  # Informa que a transferência foi cancelada
         elif opcao == "5":  # Trata a exibição do extrato
