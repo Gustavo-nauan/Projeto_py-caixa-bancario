@@ -44,3 +44,38 @@ Para executar os testes desta etapa:
 ```bash
 python teste_transacoes.py
 ```
+
+## Etapa 6 - Menus do sistema e como usar
+
+Na Etapa 6 todos os módulos foram ligados ao `main.py` por meio dos arquivos `app/entrada.py`, `app/autenticacao.py`, `app/menu_cliente.py` e `app/menu_conta.py`.
+
+Para usar o sistema completo, rode:
+
+```bash
+python main.py
+```
+
+Mapa dos menus:
+
+```text
+Menu Principal
+├── 1. Cadastrar cliente / abrir conta
+├── 2. Acessar conta (login por CPF e senha)
+│   └── Menu do Cliente
+│       ├── 1. Minhas contas
+│       ├── 2. Abrir nova conta
+│       ├── 3. Acessar uma conta
+│       │   └── Menu da Conta
+│       │       ├── 1. Consultar saldo
+│       │       ├── 2. Depositar
+│       │       ├── 3. Sacar
+│       │       ├── 4. Transferir
+│       │       ├── 5. Extrato
+│       │       ├── 6. Alterar tipo da conta
+│       │       ├── 7. Encerrar conta
+│       │       └── 0. Voltar
+│       ├── 4. Atualizar meus dados
+│       ├── 5. Excluir meu cadastro
+│       └── 0. Sair da conta
+└── 0. Sair
+```
