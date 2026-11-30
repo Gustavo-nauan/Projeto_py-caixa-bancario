@@ -126,8 +126,8 @@ Relacionamentos:
 - Uma transação de transferência enviada referencia também a conta de destino em `conta_destino_id`.
 
 ## Integrantes
-
-Preencher com os nomes do grupo
+Guilherme Gomes 
+Gustavo Nauan
 
 ## Limitações conhecidas
 
